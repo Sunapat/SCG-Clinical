@@ -1,0 +1,2024 @@
+/* Final Figma structure alignment + Apple-inspired materials.
+   Layout follows the supplied frames; color, radius and motion use a warm neutral system. */
+
+body {
+  background: var(--workspace-bg);
+}
+
+/* Full-width app canvas like the Figma frames; rounded surfaces belong to content. */
+.canvas-backdrop {
+  min-height: 100vh;
+  padding: 0;
+  background: var(--workspace-bg);
+}
+
+.app-frame.app-frame--top {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  background: var(--workspace-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  min-height: 82px;
+  padding: 14px clamp(22px, 3vw, 40px);
+  gap: 16px;
+  border-bottom: 1px solid rgba(47, 57, 70, 0.12);
+  background: rgba(250, 249, 246, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  z-index: 30;
+}
+
+.topbar .brand {
+  flex: 0 0 auto;
+  gap: 0;
+}
+
+.topbar .brand-title,
+.topbar-nav,
+.topbar .mode-pill {
+  display: none !important;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  color: #263548;
+  background: rgba(238, 236, 230, 0.88);
+  border: 1px solid rgba(47, 57, 70, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 8px rgba(25,35,48,0.05);
+}
+
+.topbar-right {
+  margin-left: auto;
+  gap: 10px;
+}
+
+.welcome {
+  max-width: min(28vw, 260px);
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  margin-right: 8px;
+}
+
+.topbar-right > .btn,
+.auth-topbar-right > .btn {
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 57, 70, 0.18);
+  background: var(--surface-recessed);
+  color: #263548;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.topbar-right > .btn:hover,
+.auth-topbar-right > .btn:hover {
+  background: #e5e3dd;
+  border-color: rgba(47, 57, 70, 0.28);
+}
+
+.topbar-right > .btn.btn-primary,
+.auth-topbar-right > .btn.btn-primary {
+  color: #fff;
+  background: #263548;
+  border-color: transparent;
+}
+
+.topbar-preferences {
+  position: relative;
+}
+
+.topbar-preferences > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.topbar-preferences > summary::-webkit-details-marker {
+  display: none;
+}
+
+.topbar-preferences__panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 80;
+  width: 260px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 254, 250, 0.92);
+  box-shadow: 0 18px 42px rgba(24, 34, 48, 0.16);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.topbar-preferences__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 2px;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.main-workspace {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 82px);
+  overflow: visible;
+  padding: 38px clamp(20px, 3vw, 40px) 64px;
+  scroll-behavior: smooth;
+}
+
+/* Shared page geometry mirrors the 1200px-wide Figma frames. */
+.fig-page {
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 0 2px 30px;
+}
+
+.fig-head {
+  margin: 0 0 20px;
+  align-items: center;
+}
+
+.fig-head h1,
+.page-header h1,
+.exam-page-heading__copy h1 {
+  color: var(--text);
+  font-size: clamp(1.55rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+
+.patient-list-page {
+  width: min(100%, 944px);
+  max-width: 944px;
+  margin-left: max(0px, calc((100% - 944px) / 2 + 23px));
+  margin-right: auto;
+  padding: 0 0 30px;
+}
+
+.patient-list-page--admin {
+  width: min(100%, 965px);
+  max-width: 965px;
+  margin-left: max(0px, calc((100% - 965px) / 2 + 27px));
+}
+
+.admin-context-button {
+  color: #fff !important;
+  background: #138f54 !important;
+  border: 1px solid #bb3d3d !important;
+}
+
+/* Search appears below the page title, aligned with the table's left edge. */
+.top-search-row {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 14px;
+}
+
+.top-search.page-search {
+  width: min(100%, 320px);
+  max-width: 320px;
+  min-height: 44px;
+  padding: 7px 14px;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--surface-recessed) !important;
+  color: #263548;
+  border: 1px solid rgba(47, 57, 70, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 7px rgba(24,34,48,0.045);
+}
+
+.top-search.page-search input,
+.top-search.page-search input:focus {
+  background: transparent !important;
+  color: #202b3a;
+  font-size: 0.92rem;
+}
+
+.top-search.page-search input::placeholder {
+  color: #667180;
+}
+
+.top-search.page-search .search-lead-icon,
+.top-search.page-search .search-trail-icon,
+.top-search.page-search .search-clear-btn {
+  color: #334155;
+}
+
+/* Tables: warm header, restrained alternating rows, quiet dividers and pill actions. */
+.table-wrap {
+  border: 1px solid rgba(47, 57, 70, 0.13);
+  border-radius: 22px;
+  background: var(--surface-muted);
+  box-shadow: 0 3px 12px rgba(24,34,48,0.045);
+  overflow: auto hidden;
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 760px;
+  background: transparent;
+}
+
+.clinical-table th,
+.clinical-table td {
+  padding: 16px 17px;
+  border-bottom: 1px solid rgba(47, 57, 70, 0.10);
+  vertical-align: middle;
+}
+
+.clinical-table th {
+  background: var(--surface-recessed);
+  color: #4d5b6d;
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.clinical-table tbody td {
+  background: #f7f6f2;
+  color: #202b3a;
+  font-size: 0.94rem;
+}
+
+.clinical-table tbody tr:nth-child(even) td {
+  background: #ececef;
+}
+
+.clinical-table tbody tr:hover td {
+  background: #e5e8ed;
+}
+
+.clinical-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.clinical-table .btn-ghost,
+.clinical-table .btn-outline,
+.clinical-table .btn-danger-ghost {
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #f5f3ee;
+  border: 1px solid rgba(47, 57, 70, 0.20);
+  color: #263548;
+  box-shadow: none;
+  font-weight: 650;
+}
+
+.clinical-table .btn-danger-ghost {
+  color: #9f3535;
+  background: #f8eeeb;
+  border-color: rgba(159, 53, 53, 0.18);
+}
+
+.clinical-table .row-end {
+  gap: 8px;
+}
+
+/* The Patient Register / View / Edit frames use a warm panel behind the form. */
+.patient-form-page {
+  width: min(100%, 900px);
+  max-width: 900px;
+  margin-inline: auto;
+  padding-left: 0;
+}
+
+.patient-form-page > p {
+  margin: 0 0 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.patient-form-page > p .code-pill {
+  min-width: 188px;
+  padding: 5px 13px;
+  border-radius: 12px;
+  background: var(--surface-recessed);
+  border: 1px solid rgba(47, 57, 70, 0.20);
+  color: var(--text);
+}
+
+.patient-form-page > form.form-stack.card {
+  width: min(100%, 852px);
+  max-width: 852px;
+  padding: clamp(20px, 3vw, 30px);
+  gap: 19px;
+  border: 1px solid rgba(47, 57, 70, 0.10);
+  border-radius: 24px;
+  background: var(--surface-recessed);
+  box-shadow: 0 8px 24px rgba(24, 34, 48, 0.045), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.patient-form-page .form-grid-3 {
+  grid-template-columns: repeat(3, 218px);
+  gap: 37px;
+}
+
+.patient-form-page .form-grid-2 {
+  grid-template-columns: 427px 265px;
+  align-items: start;
+  gap: 35px;
+}
+
+.patient-form-page .patient-doctor-assignment .field > input { width: 100%; }
+
+.patient-form-page .field input,
+.patient-form-page .field textarea {
+  background: var(--surface-strong);
+  border-radius: 13px;
+}
+
+.patient-form-page .field textarea {
+  min-height: 154px;
+}
+
+.patient-form-page .row-end {
+  justify-content: flex-end;
+}
+
+.patient-form-page .btn-primary {
+  min-width: 200px;
+}
+
+/* Member creation form matches the compact left-aligned Figma card. */
+.member-new-page {
+  width: min(100%, 1010px);
+  max-width: 1010px;
+  margin-inline: auto;
+}
+
+.member-new-page > .fig-head {
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+/* Admin Console: page title, then the Add Member action, then the member table. */
+.admin-members-page {
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin-left: max(0px, calc((100% - 960px) / 2 + 8px));
+  margin-right: auto;
+}
+.admin-members-heading {
+  margin: 0 0 8px;
+  padding-left: 23px;
+}
+.admin-members-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 12px 18px 0;
+}
+.admin-members-actions .btn {
+  min-width: 94px;
+  min-height: 40px;
+}
+.admin-members-page > .table-wrap {
+  width: 100%;
+}
+
+.member-new-page > form.form-stack.card {
+  width: min(100%, 414px);
+  padding: 26px 23px;
+  border-radius: 20px;
+  background: var(--surface-strong);
+  box-shadow: 0 4px 18px rgba(24,34,48,0.045);
+}
+
+/* User info and password screens use the Figma 2-column profile surface. */
+.profile-page {
+  width: min(100%, 1000px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.profile-page > form.form-stack.card {
+  width: min(100%, 746px);
+  max-width: 746px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface-strong);
+  box-shadow: 0 4px 18px rgba(24,34,48,0.04);
+}
+
+.profile-page .form-grid-2 {
+  grid-template-columns: repeat(2, 247px);
+  gap: 28px 117px;
+}
+
+.profile-page .row-end {
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Data Report: one large outer frame, two stacked tables, final action at bottom right. */
+.reports-page {
+  width: min(100%, 1016px);
+  max-width: 1016px;
+  margin-inline: auto;
+}
+
+.reports-split.reports-figma-frame {
+  width: min(100%, 830px);
+  max-width: 830px;
+  min-height: 734px;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 52px 150px;
+  border: 16px solid #e4e4e3;
+  border-radius: 22px;
+  background: var(--surface-strong);
+  box-shadow: 0 8px 28px rgba(24,34,48,0.045);
+}
+
+.reports-figma-frame > .reports-figma-section {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reports-figma-section > h3,
+.reports-figma-section .row-between > h3 {
+  margin: 0 0 26px;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.reports-figma-patients .table-wrap {
+  width: min(100%, 645px);
+  margin-left: 0;
+}
+
+.reports-figma-exams .table-wrap {
+  width: min(100%, 645px);
+  margin-left: 0;
+}
+
+.reports-figma-exams .row-between {
+  margin-bottom: 12px;
+}
+
+.reports-figma-frame > .reports-figma-exams .row-end {
+  margin-top: 18px !important;
+}
+
+/* Patient history table takes priority; supplementary trends remain below. */
+.patient-history-page {
+  width: min(100%, 965px);
+  max-width: 965px;
+  margin-left: max(0px, calc((100% - 965px) / 2 + 33px));
+  margin-right: auto;
+  gap: 16px;
+}
+
+.patient-history-header h1 {
+  margin: 0;
+}
+
+.patient-history-actions {
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.patient-history-table-card {
+  order: 3;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.patient-history-table-card > .row-between { display: none; }
+.patient-history-table-card .table-wrap { width: 100%; }
+.patient-history-extra { order: 4; }
+.patient-history-extra > summary {
+  cursor: pointer;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 650;
+}
+.patient-history-extra[open] > summary { margin-bottom: 14px; }
+.patient-history-extra__content { display: flex; flex-direction: column; gap: 16px; }
+.patient-summary-card,
+.patient-trend-card { margin: 0; }
+
+.patient-history-symptom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.patient-history-symptom .tag {
+  border-radius: 999px;
+  background: var(--surface-recessed);
+  color: #465568;
+  padding: 3px 9px;
+  font-size: 0.73rem;
+}
+
+/* Examination entry: 676px Figma panel, warm neutral material, left-aligned metadata. */
+.exam-register-page {
+  width: min(100%, 676px);
+  max-width: 676px;
+  margin-inline: max(0px, calc((100% - 960px) / 2));
+}
+
+.exam-page-heading .back-link {
+  display: none;
+}
+
+.exam-page-heading__copy .exam-eyebrow,
+.exam-section-kicker {
+  display: none;
+}
+
+.exam-page-heading__copy p,
+.exam-section-heading p {
+  display: none;
+}
+
+.exam-patient-meta {
+  width: 100%;
+  max-width: 676px;
+  margin-top: 4px;
+  padding: 4px 0 0;
+  border: 0;
+  gap: 14px;
+}
+
+.exam-patient-id strong {
+  min-width: 188px;
+  min-height: 36px;
+  border-radius: 12px;
+  background: var(--border);
+}
+
+.exam-visit-number {
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.exam-register-card {
+  width: 100%;
+  max-width: 676px;
+  padding: 20px 20px 24px;
+  border-radius: 24px;
+  background: var(--surface-recessed);
+  border: 0;
+  box-shadow: none;
+}
+
+.exam-form-section {
+  padding: 14px 0;
+  border-bottom: 0;
+}
+
+.exam-section-heading {
+  margin-bottom: 10px;
+}
+
+.exam-section-heading h2 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.exam-side-options {
+  gap: 18px;
+}
+
+.exam-side-option {
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.exam-side-option.is-selected {
+  background: transparent;
+  box-shadow: none;
+}
+
+.exam-leg-upload {
+  width: min(100%, 490px);
+  max-width: 490px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--surface-recessed);
+  border: 1px solid rgba(47,57,70,0.22);
+  box-shadow: none;
+}
+
+.exam-leg-upload__heading h3 {
+  font-size: 1.05rem;
+}
+
+.exam-leg-upload__heading p {
+  display: none;
+}
+
+.exam-upload-zone {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy copy" "preview action";
+  gap: 8px 12px;
+  padding: 10px;
+  background: rgba(255,255,255,0.68);
+  border-radius: 12px;
+}
+
+.exam-upload-zone__copy {
+  display: flex;
+  grid-area: copy;
+  align-items: center;
+  min-height: 26px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.exam-upload-placeholders {
+  min-height: 70px;
+  background: var(--surface-strong);
+}
+
+.exam-upload-placeholders > span:not(.exam-upload-placeholders__selected) {
+  background: var(--surface-muted);
+  border: 0;
+  border-radius: 9px;
+}
+
+.exam-upload-zone .btn {
+  min-height: 40px;
+  border-radius: 999px;
+  background: #263548;
+  color: #fff;
+  border: 0;
+}
+
+.exam-additional-section {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--surface-recessed);
+  border: 1px solid rgba(47,57,70,0.22);
+}
+
+.exam-additional-section .exam-section-heading {
+  margin-bottom: 8px;
+}
+
+.exam-additional-section .exam-notes-field textarea {
+  min-height: 122px;
+  border-radius: 13px;
+  background: var(--surface-strong);
+}
+
+.exam-extra-photos {
+  width: min(100%, 490px);
+  max-width: 490px;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-extra-photos__picker {
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: #263548;
+  color: white;
+  border: 0;
+}
+
+.exam-register-footer {
+  padding-top: 22px;
+}
+
+.exam-start-button {
+  min-height: 50px;
+  padding-inline: 26px;
+  border-radius: 14px;
+  background: #263548;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Three-part 3D result frame: model, measurements, actions, in the exact Figma order. */
+.exam-stage-card {
+  border-radius: 24px;
+  padding: 18px;
+  background: var(--surface-recessed);
+  border: 0;
+  box-shadow: none;
+}
+
+.exam-stage-card > .result-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.05fr) minmax(170px, 0.78fr) minmax(170px, 0.75fr);
+  gap: 18px;
+  padding: 16px;
+  border-radius: 17px;
+  background: var(--surface-strong);
+}
+
+.exam-stage-card .result-measurements-col,
+.exam-stage-card .result-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.exam-stage-card .result-measurements-col .metric-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+}
+
+.exam-stage-card .result-actions-col > .btn {
+  min-height: 46px;
+  border-radius: 14px;
+}
+
+.exam-result-notes {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.exam-cutting-details {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface-strong);
+}
+
+.exam-cutting-details > summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 650;
+  padding: 3px 2px;
+}
+
+.exam-cutting-details[open] > summary { margin-bottom: 14px; }
+
+/* Persisted 3D result screen: same viewer / measurement / action hierarchy. */
+.result-page {
+  width: min(100%, 1000px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.result-page > .page-header h1 {
+  font-size: clamp(1.55rem, 2.5vw, 1.9rem);
+}
+
+.result-page > .page-header .back-link {
+  display: none;
+}
+
+.result-page > .page-header p {
+  margin-top: 6px;
+}
+
+.result-page-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--surface-recessed);
+  border: 0;
+  box-shadow: none;
+}
+
+.result-page-card .result-layout {
+  grid-template-columns: minmax(230px, 1.05fr) minmax(180px, 0.82fr) minmax(180px, 0.78fr);
+  gap: 18px;
+  align-items: start;
+  padding: 16px;
+  border-radius: 17px;
+  background: var(--surface-strong);
+}
+
+.result-page-card .result-measurements-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-page-card .result-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-page-card .result-actions-col > .btn {
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.result-page-card .result-tech-card {
+  border: 0;
+  background: var(--surface-muted);
+}
+
+/* Authentication: public header and centered compact Figma card. */
+.auth-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 82px;
+  padding: 14px clamp(22px, 3vw, 40px);
+  background: rgba(250,249,246,0.88);
+  border-bottom: 1px solid rgba(47,57,70,0.12);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.auth-topbar .brand { gap: 0; }
+.auth-topbar .brand-title { display: none; }
+.auth-topbar-right { gap: 10px; }
+.auth-page {
+  min-height: 100vh;
+  padding: 104px 24px 42px;
+  background: var(--workspace-bg);
+}
+
+.auth-card {
+  background: var(--surface-strong);
+  border: 1px solid rgba(47,57,70,0.16);
+  border-radius: 22px;
+  box-shadow: 0 7px 22px rgba(24,34,48,0.045);
+}
+
+.auth-card--login { margin-inline: auto; }
+.forgot-shell { margin-top: 20px; }
+.forgot-shell > h1 { margin-bottom: 18px !important; }
+.auth-card--register {
+  width: min(100%, 320px);
+  max-width: 320px;
+  margin: -13px auto 0;
+  padding: 24px 23px;
+}
+
+.landing-hero {
+  width: 100%;
+  min-height: calc(100vh - 190px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 36px;
+  padding: 36px 20px 60px;
+}
+
+.landing-hero__title {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  color: #202b3a;
+  text-shadow: 0 3px 8px rgba(20,28,40,0.10);
+}
+
+.landing-hero__actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.landing-hero__actions .btn {
+  min-width: 220px;
+  min-height: 46px;
+}
+
+/* Admin add member and User Info form cards. */
+.member-new-page > form .btn-full,
+.profile-page .btn-primary {
+  min-height: 42px;
+  border-radius: 14px;
+}
+
+/* Fine alignment for patient-history action controls. */
+.patient-history-actions .btn {
+  min-height: 42px;
+  border-radius: 14px;
+}
+
+/* Dark mode preserves contrast while retaining the same geometry. */
+[data-theme='dark'] .topbar,
+[data-theme='dark'] .auth-topbar {
+  background: rgba(14,21,36,0.86);
+  border-bottom-color: var(--border);
+}
+
+[data-theme='dark'] .brand-icon {
+  background: var(--surface-muted);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .topbar-right > .btn,
+[data-theme='dark'] .auth-topbar-right > .btn {
+  background: var(--surface-muted);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .topbar-right > .btn.btn-primary,
+[data-theme='dark'] .auth-topbar-right > .btn.btn-primary {
+  background: var(--cta);
+  color: var(--cta-text);
+}
+
+[data-theme='dark'] .topbar-preferences__panel {
+  background: rgba(24,36,61,0.96);
+}
+
+[data-theme='dark'] .exam-register-card,
+[data-theme='dark'] .reports-split.reports-figma-frame,
+[data-theme='dark'] .patient-form-page > form.form-stack.card,
+[data-theme='dark'] .member-new-page > form.form-stack.card,
+[data-theme='dark'] .profile-page > form.form-stack.card,
+[data-theme='dark'] .result-page-card {
+  background: var(--surface);
+}
+
+[data-theme='dark'] .exam-leg-upload,
+[data-theme='dark'] .exam-additional-section,
+[data-theme='dark'] .exam-stage-card > .result-layout,
+[data-theme='dark'] .result-page-card .result-layout {
+  background: var(--surface-muted);
+}
+
+@media (max-width: 980px) {
+  .main-workspace { padding: 28px 20px 48px; }
+  .reports-split.reports-figma-frame { width: min(100%, 830px); }
+  .exam-stage-card > .result-layout,
+  .result-page-card .result-layout {
+    grid-template-columns: minmax(210px, 1fr) minmax(180px, 1fr);
+  }
+  .exam-stage-card .result-actions-col,
+  .result-page-card .result-actions-col {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar { min-height: 70px; padding: 10px 14px; }
+  .welcome { display: none; }
+  .topbar-right { gap: 7px; }
+  .topbar-right > .btn,
+  .auth-topbar-right > .btn { min-height: 38px; padding: 7px 13px; }
+  .main-workspace { padding: 22px 14px 40px; }
+  .patient-list-page,
+  .patient-list-page--admin,
+  .reports-page,
+  .patient-form-page,
+  .member-new-page,
+  .profile-page { width: 100%; max-width: 100%; margin-inline: auto; padding-inline: 0; }
+  .patient-form-page > form.form-stack.card,
+  .profile-page > form.form-stack.card,
+  .member-new-page > form.form-stack.card { width: 100%; max-width: 100%; }
+  .patient-form-page .form-grid-3,
+  .patient-form-page .form-grid-2,
+  .profile-page .form-grid-2 { grid-template-columns: 1fr; gap: 14px; }
+  .patient-form-page > form.form-stack.card,
+  .profile-page > form.form-stack.card { padding: 18px; }
+  .reports-split.reports-figma-frame { width: 100%; max-width: 830px; min-height: 0; border-width: 7px; padding: 18px 14px 24px; }
+  .admin-members-page { width: 100%; max-width: 100%; margin-inline: auto; }
+  .admin-members-heading { padding-left: 0; }
+  .admin-members-actions { margin-right: 0; }
+  .exam-register-page { width: 100%; max-width: 676px; margin-inline: auto; }
+  .exam-patient-meta,
+  .exam-register-card { width: 100%; }
+  .exam-patient-meta { flex-wrap: wrap; }
+  .exam-stage-card > .result-layout,
+  .result-page-card .result-layout { grid-template-columns: 1fr; }
+  .exam-stage-card .result-actions-col,
+  .result-page-card .result-actions-col { grid-column: auto; grid-template-columns: 1fr; }
+  .exam-extra-photos { grid-template-columns: 1fr; }
+  .landing-hero { min-height: calc(100vh - 150px); }
+  .landing-hero__actions { width: min(100%, 420px); flex-direction: column; }
+  .landing-hero__actions .btn { width: 100%; }
+}
+
+
+/* Final cross-page control consistency and Figma-width corrections. */
+.clinical-table .btn,
+.table-actions .btn,
+.patient-history-actions .btn {
+  border-radius: 999px;
+  min-height: 38px;
+  padding-inline: 13px;
+  white-space: nowrap;
+}
+
+.patient-form-page > form.form-stack.card,
+.member-new-page > form.form-stack.card,
+.profile-page > form.form-stack.card,
+.auth-card,
+.reports-split.reports-figma-frame,
+.exam-register-card,
+.result-page-card,
+.exam-stage-card {
+  overflow: clip;
+}
+
+.reset-page {
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.reset-page > .page-header { margin-bottom: 18px; }
+.reset-page-card > .form-stack { gap: 22px; }
+.reset-page-card .btn { width: min(100%, 245px); margin-inline: auto; }
+
+.reset-page-card {
+  width: min(100%, 603px);
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(24,34,48,0.045);
+}
+
+.forgot-sent-layout {
+  width: min(calc(100% - 48px), 817px);
+  margin: 20px 0 0 max(24px, calc((100% - 530px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(190px, 1fr);
+  gap: clamp(24px, 11.2vw, 134px);
+  align-items: center;
+}
+
+.forgot-sent-main h1 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 1.55rem;
+}
+
+.forgot-sent-card {
+  min-height: 174px;
+  padding: 30px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.forgot-sent-confirm {
+  min-height: 42px;
+  border-radius: 14px;
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  white-space: normal;
+}
+
+.reset-auth-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+@media (max-width: 700px) {
+  .forgot-sent-layout { width: 100%; grid-template-columns: 1fr; gap: 16px; margin: 20px auto 0; }
+  .forgot-sent-confirm { width: 100%; }
+  .reset-page { margin-top: 0; }
+  .auth-card--register { margin-top: -13px; }
+  .reset-page-card { padding: 18px; }
+  .reports-split.reports-figma-frame { margin-inline: auto; }
+
+}
+
+
+/* Final page-specific Figma refinements. */
+
+
+.result-page-card .result-actions-col .btn {
+  min-height: 48px;
+  border-radius: 14px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.result-extra-details {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.result-extra-details > summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.result-extra-details__content {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-extra-details__content .result-tech-card {
+  flex: 1 1 100%;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.result-extra-details__content > .btn,
+.result-extra-details__content > label {
+  min-height: 42px;
+  border-radius: 999px;
+}
+
+.result-page > .page-header p { display: none; }
+
+/* One consistent rounded vocabulary across the clinical product. */
+.table-wrap {
+  border-radius: 22px;
+  overflow: auto hidden;
+}
+
+.clinical-table {
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+  border-radius: 14px;
+}
+
+.btn,
+button.btn,
+a.btn {
+  border-radius: var(--radius-md);
+  transition:
+    transform 180ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn:active,
+button.btn:active,
+a.btn:active {
+  transform: scale(.985);
+}
+
+.card,
+.filter-panel,
+.dialog-card,
+.modal-card,
+.empty-box,
+.alert,
+.exam-leg-upload,
+.exam-additional-section,
+.exam-stage-card,
+.result-page-card,
+.reset-page-card,
+.member-new-page > form.form-stack.card,
+.profile-page > form.form-stack.card {
+  border-radius: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  button.btn,
+  a.btn { transition: none; }
+}
+
+
+/* Header and authentication vertical anchors follow the supplied 1200px Figma frames. */
+.topbar,
+.auth-topbar {
+  min-height: 98px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.main-workspace { min-height: calc(100vh - 98px); }
+
+.auth-page {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 132px 24px 42px;
+}
+
+.auth-topbar { min-height: 98px; }
+
+.landing-hero {
+  min-height: calc(100vh - 230px);
+  padding-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .patient-history-page { width: 100%; max-width: 100%; margin-inline: auto; }
+  .auth-page { padding: 118px 16px 32px; }
+  .forgot-shell { margin-top: 12px; }
+  .topbar, .auth-topbar { min-height: 72px; }
+}
+
+
+.exam-extra-actions {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.exam-extra-actions > summary,
+.reports-extra-actions > summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.exam-extra-actions__content { margin-top: 10px; }
+.exam-extra-actions__content .btn { width: 100%; }
+
+.reports-extra-actions {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.reports-extra-actions .btn { margin-top: 8px; }
+
+.topbar-right > .admin-context-button {
+  color: #fff !important;
+  background: #138f54 !important;
+  border: 1px solid #bb3d3d !important;
+}
+
+@media (max-width: 700px) {
+  .exam-stage-card > .result-layout,
+  .result-page-card .result-layout { grid-template-columns: minmax(0, 1fr); }
+  .patient-history-extra__content > .card { padding: 16px; }
+}
+
+
+
+.exam-workflow-options {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.exam-workflow-options > summary,
+.result-leg-selector-details > summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.exam-workflow-options[open] > summary { margin-bottom: 12px; }
+.exam-workflow-options .stepper { margin-top: 12px; }
+.result-leg-selector-details { margin: 0 0 12px; }
+
+/* Patient View follows the single-column doctor information stack in Figma. */
+.patient-doctor-view-stack {
+  width: min(100%, 424px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+.patient-doctor-view-stack .field input {
+  width: 100%;
+}
+.patient-doctor-view-assigned {
+  width: min(100%, 264px);
+}
+
+/* Keep the product header to the exact Figma controls: Welcome, User info, Log out. */
+.topbar-right {
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .patient-doctor-view-stack,
+  .patient-doctor-view-assigned { width: 100%; }
+}
+
+
+/* Authenticated Figma mock landing page (shown immediately after sign-in). */
+.authenticated-home {
+  width: min(100%, 1080px);
+  min-height: calc(100vh - 190px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(48px, 9vh, 112px);
+  padding: 30px 20px 80px;
+  text-align: center;
+}
+.authenticated-home h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.1rem, 5.6vw, 3.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-shadow: 0 3px 8px rgba(24, 34, 48, 0.10);
+}
+.authenticated-home__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.authenticated-home__actions .btn {
+  min-width: min(260px, 42vw);
+  min-height: 46px;
+  border-radius: 999px;
+}
+.exam-leg-upload {
+  margin-inline: 0;
+}
+.patient-doctor-view-stack {
+  padding-top: 1px;
+}
+@media (max-width: 700px) {
+  .authenticated-home { min-height: calc(100vh - 145px); gap: 42px; }
+  .authenticated-home__actions { width: min(100%, 420px); flex-direction: column; }
+  .authenticated-home__actions .btn { width: 100%; min-width: 0; }
+}
+
+/* Final geometry pass from the original 1200px Figma frames. */
+.topbar {
+  min-height: 98px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.main-workspace {
+  padding-top: 42px;
+  min-height: calc(100vh - 98px);
+}
+.auth-topbar {
+  min-height: 98px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.auth-page {
+  display: block;
+  min-height: 100vh;
+  padding: 98px 24px 40px;
+}
+.auth-card--login {
+  margin: 35px auto 0;
+}
+.auth-card--register {
+  margin: 21px auto 0;
+}
+.forgot-shell {
+  margin: 52px auto 0;
+}
+.forgot-sent-layout {
+  margin-top: 52px;
+}
+.landing-hero {
+  min-height: 651px;
+  justify-content: flex-start;
+  gap: 140px;
+  padding: 175px 20px 60px;
+}
+.authenticated-home {
+  min-height: 651px;
+  justify-content: flex-start;
+  gap: 140px;
+  padding: 175px 20px 80px;
+}
+.top-search.page-search {
+  width: min(100%, 250px);
+  max-width: 250px;
+  min-height: 42px;
+}
+
+.app-frame:has(.exam-register-page) > .topbar {
+  min-height: 70px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.app-frame:has(.exam-register-page) .main-workspace {
+  padding-top: 38px;
+  min-height: calc(100vh - 70px);
+}
+.app-frame:has(.profile-page) > .topbar {
+  min-height: 126px;
+}
+.app-frame:has(.profile-page) .main-workspace {
+  padding-top: 22px;
+  min-height: calc(100vh - 126px);
+}
+.result-page {
+  margin-top: 28px;
+}
+.reports-page {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .topbar { min-height: 70px; }
+  .main-workspace { padding-top: 24px; }
+  .auth-topbar { min-height: 70px; }
+  .auth-page { padding: 70px 16px 30px; }
+  .auth-card--login { margin-top: 28px; }
+  .auth-card--register { margin-top: 18px; }
+  .forgot-shell { margin-top: 38px; }
+  .forgot-sent-layout { margin-top: 38px; }
+  .landing-hero {
+    min-height: calc(100vh - 70px);
+    padding: clamp(100px, 20vh, 175px) 12px 40px;
+    gap: clamp(56px, 11vh, 100px);
+  }
+  .authenticated-home {
+    min-height: calc(100vh - 94px);
+    padding: clamp(90px, 18vh, 140px) 12px 40px;
+    gap: clamp(56px, 11vh, 100px);
+  }
+  .app-frame:has(.exam-register-page) > .topbar { min-height: 70px; }
+  .app-frame:has(.profile-page) > .topbar { min-height: 70px; }
+  .app-frame:has(.profile-page) .main-workspace { padding-top: 24px; }
+  .result-page { margin-top: 0; }
+  .reports-page { margin-top: 0; }
+}
+
+/* Patient list controls follow the exact Figma row: title, then search/action. */
+.patient-list-page > .fig-head {
+  margin-bottom: 50px;
+}
+.patient-list-page .top-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.patient-list-page--admin .top-search-row {
+  margin-bottom: 42px;
+}
+.patient-list-page .patient-register-action {
+  width: min(100%, 210px);
+  min-height: 42px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+}
+.patient-list-page--admin .top-search.page-search {
+  width: min(100%, 250px);
+  max-width: 250px;
+}
+.patient-list-page .clinical-table {
+  table-layout: fixed;
+  min-width: 100%;
+}
+.patient-list-page--doctor .clinical-table th,
+.patient-list-page--doctor .clinical-table td { width: 20%; }
+.patient-list-page--admin .clinical-table th,
+.patient-list-page--admin .clinical-table td { width: 16.6667%; }
+
+/* User Info edit/password cards have distinct dimensions and button alignment in Figma. */
+.profile-page {
+  margin-left: max(0px, calc((100% - 1000px) / 2 - 11px));
+  margin-right: auto;
+}
+.profile-page--edit .row-end {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.profile-page--password {
+  width: min(100%, 1000px);
+  max-width: 1000px;
+  margin-left: max(0px, calc((100% - 1000px) / 2 + 25px));
+}
+.profile-page--password > form.form-stack.card {
+  width: min(100%, 603px);
+  max-width: 603px;
+  padding: 24px;
+}
+.profile-page--password .btn-primary {
+  display: block;
+  width: min(100%, 245px);
+  margin: 8px auto 0;
+}
+
+.member-new-page {
+  margin-top: -10px;
+}
+.admin-members-page {
+  margin-top: 8px;
+}
+.patient-history-page {
+  margin-top: 4px;
+  margin-left: max(0px, calc((100% - 965px) / 2 + 30px));
+}
+.patient-history-header .back-link { display: none; }
+.patient-history-header { padding-left: 3px; }
+
+@media (max-width: 700px) {
+  .patient-list-page > .fig-head { margin-bottom: 28px; }
+  .patient-list-page .top-search-row {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .patient-list-page .patient-register-action { width: 100%; }
+  .profile-page,
+  .profile-page--password { width: 100%; max-width: 100%; margin-inline: auto; }
+  .profile-page--password > form.form-stack.card { width: 100%; max-width: 100%; }
+  .profile-page--edit .row-end { justify-content: stretch; }
+  .member-new-page,
+  .admin-members-page,
+  .patient-history-page { margin-top: 0; }
+}
+
+/* Small embedded tables must fit their Figma cards instead of forcing overflow. */
+.reports-figma-section .clinical-table,
+.patient-doctor-results .clinical-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.reports-figma-patients .clinical-table th:nth-child(1),
+.reports-figma-patients .clinical-table td:nth-child(1) { width: 27%; }
+.reports-figma-patients .clinical-table th:nth-child(2),
+.reports-figma-patients .clinical-table td:nth-child(2) { width: 27%; }
+.reports-figma-patients .clinical-table th:nth-child(3),
+.reports-figma-patients .clinical-table td:nth-child(3) { width: 27%; }
+.reports-figma-patients .clinical-table th:nth-child(4),
+.reports-figma-patients .clinical-table td:nth-child(4) { width: 19%; }
+.reports-figma-exams .clinical-table th:nth-child(1),
+.reports-figma-exams .clinical-table td:nth-child(1) { width: 15%; }
+.reports-figma-exams .clinical-table th:nth-child(2),
+.reports-figma-exams .clinical-table td:nth-child(2) { width: 17%; }
+.reports-figma-exams .clinical-table th:nth-child(3),
+.reports-figma-exams .clinical-table td:nth-child(3) { width: 18%; }
+.reports-figma-exams .clinical-table th:nth-child(4),
+.reports-figma-exams .clinical-table td:nth-child(4) { width: 18%; }
+.reports-figma-exams .clinical-table th:nth-child(5),
+.reports-figma-exams .clinical-table td:nth-child(5) { width: 18%; }
+.reports-figma-exams .clinical-table th:nth-child(6),
+.reports-figma-exams .clinical-table td:nth-child(6) { width: 14%; }
+.patient-doctor-results .clinical-table th:nth-child(1),
+.patient-doctor-results .clinical-table td:nth-child(1) { width: 76%; }
+.patient-doctor-results .clinical-table th:nth-child(2),
+.patient-doctor-results .clinical-table td:nth-child(2) { width: 24%; }
+.reports-figma-section .clinical-table th,
+.reports-figma-section .clinical-table td,
+.patient-doctor-results .clinical-table th,
+.patient-doctor-results .clinical-table td {
+  padding: 10px 11px;
+  overflow-wrap: anywhere;
+}
+.reports-figma-section .clinical-table td:first-child,
+.patient-doctor-results .clinical-table td:first-child {
+  white-space: normal;
+}
+
+/* Theme-aware warm surfaces: Light follows the supplied cream references;
+   Dark uses equivalent raised graphite materials without changing geometry. */
+[data-theme='dark'] .top-search.page-search {
+  background: var(--surface-muted) !important;
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 8px rgba(0,0,0,0.16);
+}
+[data-theme='dark'] .top-search.page-search input,
+[data-theme='dark'] .top-search.page-search input:focus,
+[data-theme='dark'] .top-search.page-search .search-lead-icon,
+[data-theme='dark'] .top-search.page-search .search-trail-icon,
+[data-theme='dark'] .top-search.page-search .search-clear-btn {
+  color: var(--text);
+}
+[data-theme='dark'] .clinical-table th {
+  color: var(--text);
+  background: var(--surface-muted);
+  border-bottom-color: rgba(255,255,255,0.10);
+}
+[data-theme='dark'] .clinical-table tbody td {
+  color: var(--text);
+  background: var(--surface-strong);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+[data-theme='dark'] .clinical-table tbody tr:nth-child(even) td {
+  background: var(--surface-muted);
+}
+[data-theme='dark'] .clinical-table tbody tr:hover td {
+  background: var(--primary-soft);
+}
+[data-theme='dark'] .clinical-table .btn-ghost,
+[data-theme='dark'] .clinical-table .btn-outline {
+  color: var(--text);
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+[data-theme='dark'] .patient-form-page > p .code-pill,
+[data-theme='dark'] .exam-patient-id strong {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+
+.patient-list-page--admin > .fig-head,
+.patient-list-page--admin .top-search-row {
+  padding-left: 4px;
+}
+
+/* Patient register/view/edit: the patient ID row is separated from the title
+   and sits immediately above the large warm-grey form panel. */
+.patient-form-page > .fig-head {
+  margin-bottom: 48px;
+}
+.patient-form-page > p {
+  margin-bottom: 0 !important;
+}
+
+/* Figma uses a slightly taller profile header only on the User Info overview. */
+.app-frame:has(.profile-page--view) > .topbar {
+  min-height: 126px;
+}
+.app-frame:has(.profile-page--edit) > .topbar,
+.app-frame:has(.profile-page--password) > .topbar {
+  min-height: 98px;
+}
+.profile-page--view .fig-head { padding-left: 12px; }
+.profile-page--edit .fig-head { padding-left: 7px; }
+.profile-page--view > .fig-head,
+.profile-page--edit > .fig-head,
+.profile-page--password > .fig-head {
+  margin-bottom: 25px;
+}
+
+@media (max-width: 700px) {
+  .patient-form-page > .fig-head { margin-bottom: 24px; }
+  .app-frame:has(.profile-page--view) > .topbar,
+  .app-frame:has(.profile-page--edit) > .topbar,
+  .app-frame:has(.profile-page--password) > .topbar { min-height: 70px; }
+  .profile-page--view .fig-head,
+  .profile-page--edit .fig-head { padding-left: 0; }
+}
+
+/* Frame heights and control density calibrated against the supplied screen sizes. */
+.clinical-table th,
+.clinical-table td {
+  padding: 9px 12px;
+  line-height: 1.3;
+}
+.clinical-table th { font-size: 0.84rem; }
+.clinical-table tbody td { font-size: 0.88rem; }
+.auth-card--login { min-height: 322px; }
+.auth-card--register { min-height: 460px; }
+.forgot-shell > .auth-card { min-height: 227px; }
+.forgot-sent-card { min-height: 174px; }
+.reset-page-card { min-height: 315px; }
+.profile-page--view > form.form-stack.card,
+.profile-page--edit > form.form-stack.card { min-height: 330px; }
+.profile-page--password > form.form-stack.card { min-height: 373px; }
+.patient-form-page--new > form.form-stack.card,
+.patient-form-page--edit > form.form-stack.card { min-height: 674px; }
+.patient-form-page--view > form.form-stack.card { min-height: 587px; }
+.member-new-page > form.form-stack.card { min-height: 377px; }
+
+@media (max-width: 700px) {
+  .auth-card--login,
+  .auth-card--register,
+  .forgot-shell > .auth-card,
+  .forgot-sent-card,
+  .reset-page-card,
+  .profile-page--view > form.form-stack.card,
+  .profile-page--edit > form.form-stack.card,
+  .profile-page--password > form.form-stack.card,
+  .patient-form-page--new > form.form-stack.card,
+  .patient-form-page--edit > form.form-stack.card,
+  .patient-form-page--view > form.form-stack.card,
+  .member-new-page > form.form-stack.card {
+    min-height: 0;
+  }
+}
+.app-frame:has(.profile-page--edit) .main-workspace,
+.app-frame:has(.profile-page--password) .main-workspace {
+  min-height: calc(100vh - 98px);
+}
+
+
+/* Measured column widths collapse gracefully below the desktop Figma viewport. */
+@media (max-width: 980px) {
+  .patient-form-page .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .patient-form-page .form-grid-2 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; }
+  .profile-page .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 700px) {
+  .patient-form-page .form-grid-2,
+  .patient-form-page .form-grid-3,
+  .profile-page .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .patient-history-page { margin-left: auto; }
+  .patient-list-page--admin { margin-left: auto; }
+}
+
+/* Desktop Figma geometry: patient forms and profile controls use fixed visual columns. */
+@media (min-width: 981px) {
+  .patient-form-page .form-grid-3 { grid-template-columns: 218px 218px 218px; column-gap: 37px; }
+  .patient-form-page .patient-doctor-assignment { grid-template-columns: 427px 265px; column-gap: 35px; }
+  .profile-page .form-grid-2 { grid-template-columns: 247px 247px; column-gap: 117px; }
+}
+
+/* Figma 3D flow is a wide, separate result composition once reconstruction is ready. */
+.app-frame:has(.exam-register-page--result) > .topbar {
+  min-height: 98px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.app-frame:has(.exam-register-page--result) .main-workspace {
+  padding-top: 42px;
+  min-height: calc(100vh - 98px);
+}
+.exam-register-page--result {
+  width: min(100%, 1005px);
+  max-width: 1005px;
+  margin: 28px auto 0;
+}
+.exam-register-page--result > .exam-page-heading,
+.exam-register-page--result > .exam-patient-meta,
+.exam-register-page--result > .exam-register-card {
+  display: none;
+}
+.exam-register-page--result .exam-result-heading {
+  margin: 0 0 28px;
+  padding-left: 6px;
+}
+.exam-register-page--result .exam-result-heading h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.55rem, 2.6vw, 1.9rem);
+}
+.exam-register-page--result .exam-pipeline-workspace {
+  width: 100%;
+  max-width: 1005px;
+  margin: 0;
+}
+.exam-register-page--result .exam-stage-technical-header {
+  display: none;
+}
+.exam-register-page--result .exam-stage-card {
+  width: 100%;
+  min-height: 471px;
+  box-sizing: border-box;
+  padding: 21px 34px 22px 17px;
+  border-radius: 0;
+  background: var(--border);
+  box-shadow: none;
+}
+.exam-register-page--result .exam-stage-card > .result-layout {
+  width: 100%;
+  min-height: 428px;
+  box-sizing: border-box;
+  padding: 33px 99px 63px 41px;
+  grid-template-columns: 282px 202px 196px;
+  column-gap: 67px;
+  align-items: start;
+  border-radius: 0;
+  background: var(--surface-strong);
+}
+.exam-register-page--result .result-viewer-col { min-height: 331px; }
+.exam-register-page--result .result-actions-col > .btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+}
+.exam-register-page--result .exam-workflow-options {
+  margin-top: 18px;
+}
+
+/* Persisted 3D result screens use the same 1005px frame and three measured columns. */
+.result-page {
+  width: min(100%, 1005px);
+  max-width: 1005px;
+  margin-inline: auto;
+}
+.result-page > .page-header { padding-left: 6px; }
+.result-page-card {
+  width: 100%;
+  min-height: 471px;
+  box-sizing: border-box;
+  padding: 21px 34px 22px 17px;
+  border-radius: 0;
+  background: var(--border);
+}
+.result-page-card .result-layout {
+  min-height: 428px;
+  box-sizing: border-box;
+  padding: 33px 99px 63px 41px;
+  grid-template-columns: 282px 202px 196px;
+  column-gap: 67px;
+  align-items: start;
+  border-radius: 0;
+}
+.result-page-card .result-viewer-col { min-height: 331px; }
+.result-page-card .result-measurements-col .metric-card {
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+/* The supplied Figma exports include Figma's own footer; the application keeps its own content only. */
+
+@media (max-width: 1100px) {
+  .exam-register-page--result .exam-stage-card,
+  .result-page-card { padding: 18px; }
+  .exam-register-page--result .exam-stage-card > .result-layout,
+  .result-page-card .result-layout {
+    min-height: 0;
+    padding: 22px;
+    grid-template-columns: minmax(210px, 1fr) minmax(170px, .9fr) minmax(170px, .85fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .exam-register-page--result {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .exam-register-page--result .exam-stage-card > .result-layout,
+  .result-page-card .result-layout { grid-template-columns: minmax(0, 1fr); }
+  .exam-register-page--result .exam-result-heading { padding-left: 0; }
+  .result-page > .page-header { padding-left: 0; }
+}
+
+/* Final measured alignment refinements from the supplied 1200px Figma frames. */
+.patient-form-page > p .code-pill {
+  width: 237px;
+  min-width: 237px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+}
+.patient-form-page .patient-doctor-assignment,
+.patient-form-page .patient-doctor-view-stack {
+  margin-left: 12px;
+}
+.patient-history-header .back-link { display: none !important; }
+.patient-history-page { margin-left: max(0px, calc((100% - 965px) / 2 + 30px)); }
+.patient-list-page--admin { margin-left: max(0px, calc((100% - 965px) / 2 + 30px)); }
+
+/* Rounded Apple treatment for the Figma gray frames (geometry stays anchored). */
+.exam-register-page--result .exam-stage-card,
+.result-page-card {
+  border-radius: 22px;
+}
+
+
+@media (max-width: 980px) {
+  .patient-form-page > p .code-pill { width: auto; min-width: 188px; }
+  .patient-form-page .patient-doctor-assignment,
+  .patient-form-page .patient-doctor-view-stack { margin-left: 0; }
+}
+
+/* Spacing of the patient list and history controls matches the original frame. */
+.top-search.page-search { min-height: 39px; padding-top: 6px; padding-bottom: 6px; }
+.patient-list-page .top-search-row { margin-bottom: 11px; }
+.patient-list-page--admin .top-search-row { margin-bottom: 39px; }
+.patient-history-page { gap: 24px; }
+.patient-history-header { margin-bottom: 19px; }
+
+/* Patient Register/Edit: match the wide clinical-history field and align the
+   primary action with the responsible-doctor column in the reference frame. */
+@media (min-width: 981px) {
+  .patient-form-page > form > label.field {
+    width: min(100%, 755px);
+    margin-left: 5px;
+  }
+  .patient-form-page > form > label.field textarea {
+    width: 100%;
+    max-width: 755px;
+    min-height: 154px;
+  }
+  .patient-form-page:has(.patient-doctor-assignment) .row-end {
+    justify-content: flex-start;
+    margin-left: 477px;
+  }
+}
+@media (max-width: 980px) {
+  .patient-form-page > form > label.field {
+    width: 100%;
+    margin-left: 0;
+  }
+  .patient-form-page:has(.patient-doctor-assignment) .row-end {
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+}
+
+/* Figma Patient Register/Edit: wide medical-history field and aligned submit action. */
+@media (min-width: 981px) {
+  .patient-form-page > form > label.field {
+    width: min(100%, 755px);
+    margin-left: 5px;
+  }
+  .patient-form-page > form > label.field textarea {
+    width: 100%;
+    max-width: 755px;
+    min-height: 154px;
+  }
+  .patient-form-page:has(.patient-doctor-assignment) .row-end {
+    justify-content: flex-start;
+    margin-left: 477px;
+  }
+}
+@media (max-width: 980px) {
+  .patient-form-page > form > label.field {
+    width: 100%;
+    margin-left: 0;
+  }
+  .patient-form-page:has(.patient-doctor-assignment) .row-end {
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+}
+
+/* 3D result frames keep the Figma dimensions while adopting the warm Apple surface. */
+.exam-register-page--result .exam-stage-card,
+.result-page-card {
+  background: var(--surface-recessed);
+  border-radius: 22px;
+}
+.exam-register-page--result .exam-stage-card > .result-layout,
+.result-page-card .result-layout {
+  border-radius: 16px;
+}
+.exam-leg-upload,
+.exam-additional-section {
+  border-radius: 18px;
+}
+.exam-upload-zone {
+  border-radius: 16px;
+}
+.result-page > .page-header .back-link {
+  display: none !important;
+}

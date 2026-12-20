@@ -1,0 +1,530 @@
+/* Apple-style finish pass based on the user's supplied Figma screenshots.
+   Keep the layout and component behavior unchanged; this file refines only
+   the shared surfaces, radii, search field, and patient table presentation. */
+
+/* Consistent Apple-like shape language for interactive controls. */
+.btn,
+.file-btn,
+.icon-pill,
+.search-clear-btn,
+.top-link,
+.mode-pill,
+.admin-pill,
+.top-search.page-search {
+  border-radius: var(--radius-pill);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']),
+select,
+textarea {
+  border-radius: 15px;
+}
+
+/* The search surface follows the same warm neutral as the patient table header
+   and patient-ID surface from the user's updated visual reference. */
+.top-search-row {
+  width: min(100%, 1000px);
+  margin: 0 auto 18px;
+}
+
+.top-search.page-search {
+  width: min(100%, 600px);
+  max-width: 600px;
+  min-height: 58px;
+  margin: 0;
+  padding: 10px 20px;
+  gap: 14px;
+  background: var(--surface-recessed);
+  color: #263548;
+  border: 1px solid rgba(50, 61, 75, 0.12);
+  box-shadow: 0 2px 8px rgba(35, 42, 52, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    box-shadow 180ms var(--ease-apple),
+    transform 180ms var(--ease-apple);
+}
+
+.top-search.page-search:focus-within {
+  background: #f4f2ed;
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10), 0 5px 16px rgba(35, 42, 52, 0.06);
+}
+
+.top-search.page-search input,
+.top-search.page-search input:focus {
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #1d2939;
+  font-size: clamp(0.94rem, 1.25vw, 1.12rem);
+  box-shadow: none !important;
+}
+
+.top-search.page-search input::placeholder {
+  color: #697585;
+  opacity: 1;
+}
+
+.top-search.page-search .search-lead-icon,
+.top-search.page-search .search-trail-icon,
+.top-search.page-search .search-clear-btn {
+  color: #344256;
+}
+
+.top-search.page-search .search-lead-icon,
+.top-search.page-search .search-trail-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.top-search.page-search .search-clear-btn {
+  background: rgba(49, 62, 79, 0.10);
+}
+
+.top-search.page-search .search-kbd {
+  display: none;
+}
+
+/* Panels and framed content should have softened corners throughout the app. */
+.card,
+.kpi-glass-card,
+.filter-panel,
+.patient-card,
+.patient-banner,
+.exam-stage-card,
+.dropzone-glass,
+.framing-summary-bar,
+.frame-item,
+.delta-stat-box,
+.clinical-delta-strip,
+.auth-topbar,
+.auth-card,
+.form-stack.card,
+.modal,
+.modal-content,
+[role='dialog'] {
+  border-radius: 24px;
+}
+
+.card,
+.kpi-glass-card,
+.filter-panel,
+.exam-stage-card,
+.frame-item,
+.delta-stat-box {
+  overflow: hidden;
+}
+
+/* Form controls feel less angular while retaining clear focus visibility. */
+.field input,
+.field select,
+.field textarea,
+.form-stack > input,
+.form-stack > select,
+.form-stack > textarea {
+  border-radius: 15px;
+}
+
+/* Patient/administration directory table: rounded container, warm header,
+   quiet alternating rows and compact pill actions as shown in the reference. */
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--workspace-bg);
+  box-shadow: 0 2px 10px rgba(35, 42, 52, 0.035);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.fig-page .table-wrap {
+  border-radius: 22px;
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  min-width: 760px;
+}
+
+.clinical-table th,
+.clinical-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(50, 61, 75, 0.10);
+  vertical-align: middle;
+}
+
+.clinical-table th {
+  background: var(--surface-recessed);
+  color: #536174;
+  font-size: 0.91rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.clinical-table thead th:first-child {
+  border-top-left-radius: 17px;
+}
+
+.clinical-table thead th:last-child {
+  border-top-right-radius: 17px;
+}
+
+.clinical-table tbody td {
+  color: #1d2939;
+  background: var(--surface-muted);
+  font-size: 0.94rem;
+}
+
+.clinical-table tbody tr:nth-child(even) td {
+  background: #e9eaec;
+}
+
+.clinical-table tbody tr:hover td {
+  background: #e4e9ef;
+}
+
+.clinical-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.clinical-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 17px;
+}
+
+.clinical-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 17px;
+}
+
+.clinical-table .btn-ghost,
+.clinical-table .btn-outline {
+  min-height: 44px;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  background: #f2f0eb;
+  border: 1px solid rgba(50, 61, 75, 0.20);
+  color: #263548;
+  box-shadow: none;
+  font-weight: 650;
+}
+
+.clinical-table .btn-ghost:hover,
+.clinical-table .btn-outline:hover {
+  background: #e7e9ec;
+  border-color: rgba(50, 61, 75, 0.30);
+  color: #172438;
+}
+
+.clinical-table .row-end {
+  gap: 10px;
+}
+
+/* Dark appearance remains intentionally dark; only the light neutral palette
+   above mirrors the warm-grey reference screenshots. */
+[data-theme='dark'] .top-search.page-search {
+  background: var(--surface-recessed);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .top-search.page-search input,
+[data-theme='dark'] .top-search.page-search input:focus {
+  color: var(--text);
+}
+
+[data-theme='dark'] .top-search.page-search input::placeholder,
+[data-theme='dark'] .top-search.page-search .search-lead-icon,
+[data-theme='dark'] .top-search.page-search .search-trail-icon,
+[data-theme='dark'] .top-search.page-search .search-clear-btn {
+  color: var(--text-muted);
+}
+
+[data-theme='dark'] .clinical-table tbody td {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme='dark'] .clinical-table tbody tr:nth-child(even) td {
+  background: var(--surface-muted);
+}
+
+[data-theme='dark'] .clinical-table th {
+  background: var(--surface-recessed);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .clinical-table .btn-ghost,
+[data-theme='dark'] .clinical-table .btn-outline {
+  background: var(--surface-recessed);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .top-search-row {
+    width: 100%;
+  }
+
+  .top-search.page-search {
+    width: 100%;
+    max-width: none;
+    min-height: 54px;
+    padding-inline: 15px;
+  }
+
+  .clinical-table th,
+  .clinical-table td {
+    padding: 14px 15px;
+  }
+
+  .clinical-table tbody td {
+    font-size: 0.88rem;
+  }
+
+  .clinical-table .btn-ghost,
+  .clinical-table .btn-outline {
+    min-height: 36px;
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-search.page-search,
+  .top-search.page-search:focus-within {
+    transition: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Final shared Apple shape and warm-neutral system.
+   Keep the Figma information order and grouping; soften the material only.
+   -------------------------------------------------------------------------- */
+/* The Search capsule must never inherit the dark prototype treatment. */
+.top-search-row .top-search.page-search,
+.top-search-row .top-search.page-search:hover {
+  background: var(--surface-recessed) !important;
+  color: #263548;
+  border: 1px solid rgba(50, 61, 75, 0.14);
+  border-radius: 999px;
+}
+
+[data-theme='dark'] .top-search-row .top-search.page-search,
+[data-theme='dark'] .top-search-row .top-search.page-search:hover {
+  background: var(--surface-recessed) !important;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.top-search-row .top-search.page-search input,
+.top-search-row .top-search.page-search input:focus {
+  color: #1d2939;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.top-search-row .top-search.page-search input::placeholder,
+.top-search-row .top-search.page-search .search-lead-icon,
+.top-search-row .top-search.page-search .search-trail-icon {
+  color: #536174;
+  opacity: 1;
+}
+
+[data-theme='dark'] .top-search-row .top-search.page-search input,
+[data-theme='dark'] .top-search-row .top-search.page-search input:focus,
+[data-theme='dark'] .top-search-row .top-search.page-search input::placeholder,
+[data-theme='dark'] .top-search-row .top-search.page-search .search-lead-icon,
+[data-theme='dark'] .top-search-row .top-search.page-search .search-trail-icon {
+  color: var(--text);
+}
+
+/* Make repeated content frames consistent without rounding semantic controls. */
+.card,
+.kpi-glass-card,
+.filter-panel,
+.patient-card,
+.patient-banner,
+.exam-stage-card,
+.dropzone-glass,
+.framing-summary-bar,
+.frame-item,
+.delta-stat-box,
+.clinical-delta-strip,
+.auth-card,
+.form-stack.card,
+.table-wrap,
+.modal,
+.modal-content,
+.glass-modal-card,
+.glass-modal-backdrop > *,
+.viewer-wrapper,
+.metric-card,
+.cut-panel,
+.plane-card,
+.empty-box,
+.result-viewer-col,
+.result-info-col,
+[role='dialog'] {
+  border-radius: 24px;
+}
+
+.viewer-wrapper { border-radius: 24px; overflow: hidden; }
+.metric-card, .cut-panel { border-radius: 20px; }
+.plane-card, .empty-box { border-radius: 16px; }
+
+.field input,
+.field select,
+.field textarea,
+.form-stack > input,
+.form-stack > select,
+.form-stack > textarea,
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='search']),
+select,
+textarea {
+  border-radius: 16px;
+}
+
+.btn,
+.file-btn,
+.icon-pill,
+.admin-pill,
+.top-link,
+.mode-pill,
+.search-clear-btn,
+.exam-extra-photos__picker,
+.exam-pipeline-side-switch {
+  border-radius: 999px;
+}
+
+/* Figma page width, alignment and title rhythm are consistent across lists. */
+.fig-page {
+  width: min(100%, 1000px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.fig-head {
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Tables use a single warm surface, alternating quiet rows and rounded actions. */
+.table-wrap {
+  border: 1px solid rgba(50, 61, 75, 0.13);
+  border-radius: 22px;
+  background: var(--surface-muted);
+  overflow: auto hidden;
+}
+
+[data-theme='dark'] .table-wrap {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.clinical-table th:first-child { border-top-left-radius: 16px; }
+.clinical-table th:last-child { border-top-right-radius: 16px; }
+.clinical-table tbody tr:last-child td:first-child { border-bottom-left-radius: 16px; }
+.clinical-table tbody tr:last-child td:last-child { border-bottom-right-radius: 16px; }
+
+.clinical-table .btn-ghost,
+.clinical-table .btn-outline {
+  border-radius: 999px;
+  min-width: 76px;
+}
+
+[data-theme='dark'] .clinical-table .btn-ghost:hover,
+[data-theme='dark'] .clinical-table .btn-outline:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+/* Respect the screen edge on compact devices; interactive panels stay rounded. */
+@media (max-width: 920px) {
+  .app-frame.app-frame--top {
+    border-radius: 0;
+  }
+  .top-search-row {
+    margin-bottom: 16px;
+  }
+}
+
+.top-search.page-search input[type='search'] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.top-search.page-search input[type='search']::-webkit-search-cancel-button,
+.top-search.page-search input[type='search']::-webkit-search-decoration {
+  display: none;
+}
+
+
+/* Login form follows the compact centered Figma composition. */
+.auth-card--login {
+  width: min(100%, 320px);
+  max-width: 320px;
+  padding: 25px 23px;
+}
+
+.auth-card--login .form-stack {
+  gap: 15px;
+}
+
+.auth-card--login .btn-full {
+  min-height: 42px;
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  .auth-card--login {
+    padding: 22px 19px;
+  }
+}
+
+
+/* Patient history page follows the Figma hierarchy: title, right-aligned
+   actions, then the history table. Extra clinical context remains below. */
+.patient-history-page {
+  gap: 16px;
+}
+
+.patient-history-header {
+  order: 1;
+}
+
+.patient-history-actions {
+  order: 2;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.patient-history-table-card {
+  order: 3;
+}
+
+.patient-summary-card {
+  order: 4;
+}
+
+.patient-trend-card {
+  order: 5;
+}
+
+@media (max-width: 640px) {
+  .patient-history-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .patient-history-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

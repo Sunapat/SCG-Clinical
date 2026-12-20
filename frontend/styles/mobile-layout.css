@@ -1,0 +1,69 @@
+/* Mobile top-navigation layout: preserve Figma order without horizontal page overflow. */
+@media (max-width: 920px) {
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 14px;
+  }
+
+  .topbar .brand {
+    order: 0;
+    min-width: 0;
+  }
+
+  .topbar-right {
+    order: 1;
+    display: flex;
+    flex: 1 0 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .topbar-nav {
+    order: 2;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin-right: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .topbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-nav .top-link {
+    flex: 0 0 auto;
+  }
+
+  .topbar-right .welcome {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .topbar-right .welcome {
+    display: none;
+  }
+
+  .main-workspace {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .fig-page {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}

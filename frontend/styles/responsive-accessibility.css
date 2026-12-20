@@ -1,0 +1,124 @@
+/* Responsive breakpoints and reduced motion */
+/* ==========================================================================
+   Responsive Breakpoints & Accessibility (Reduced Motion)
+   ========================================================================== */
+
+.mobile-only {
+  display: none;
+}
+
+.sidebar-scrim {
+  display: none;
+}
+
+@media (max-width: 1140px) {
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-split {
+    grid-template-columns: 1fr;
+  }
+  .filter-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 1060px) {
+  .reports-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .canvas-backdrop {
+    padding: 0;
+  }
+  .app-frame {
+    grid-template-columns: 1fr;
+    border-radius: 0;
+    height: auto;
+    min-height: 100vh;
+    border: 0;
+    overflow: visible;
+  }
+  .content-column {
+    height: auto;
+  }
+  .utility-bar {
+    position: sticky;
+    top: 0;
+    padding: 12px 16px;
+  }
+  .main-workspace {
+    overflow: visible;
+    padding: 18px 16px 36px;
+  }
+  .mobile-only {
+    display: grid;
+  }
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 45;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 284px;
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform 0.26s var(--ease-apple);
+    box-shadow: var(--shadow-frame);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .patient-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .framing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+  .viewer-canvas-box {
+    height: 380px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .framing-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .framing-stat:nth-child(3)::before {
+    display: none;
+  }
+  .framing-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+  .framing-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

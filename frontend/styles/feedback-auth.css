@@ -1,0 +1,171 @@
+/* Toast, modal and authentication surfaces */
+/* ==========================================================================
+   Floating Dynamic Island Toast + iOS 27 Liquid Glass Alert Modal
+   ========================================================================== */
+
+.toast-island-stack {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: min(92vw, 440px);
+}
+
+.toast-island {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  color: #f8fafc;
+  border: 1px solid rgba(226, 236, 253, 0.2);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  font-size: 0.86rem;
+  font-weight: 600;
+  animation: islandDropIn 0.26s var(--ease-apple) both;
+}
+
+.toast-ok .toast-icon { color: #4ade80; }
+.toast-err .toast-icon { color: #f87171; }
+.toast-info .toast-icon { color: #89b6f9; }
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.glass-modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  padding: 24px 22px 20px;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.36), var(--glass-highlight);
+  text-align: center;
+  animation: popSmoothIn 0.24s var(--ease-apple) both;
+}
+
+.glass-modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.glass-modal-msg {
+  margin: 8px 0 20px;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.glass-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Auth Page (Clean Liquid Glass Login — No cursor sheen interference)
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+}
+
+.auth-floating-tools {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 446px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-frame), var(--glass-highlight);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.demo-box {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.demo-box-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.demo-btn-grid {
+  display: grid;
+  gap: 9px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-modal-card { animation: none; }
+}

@@ -1,0 +1,216 @@
+/* Liquid controls, sheen and motion primitives */
+/* ==========================================================================
+   iOS 27 Draggable Liquid Glass Segmented Control (Pastel Blue Signature Lens)
+   ========================================================================== */
+
+.liquid-seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.liquid-seg:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
+}
+
+.liquid-seg.is-dragging {
+  cursor: grabbing;
+}
+
+.liquid-seg.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.liquid-seg-full {
+  display: flex;
+  width: 100%;
+}
+
+.liquid-seg-full .liquid-seg-btn {
+  flex: 1;
+}
+
+.liquid-seg-prefix {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 4px 0 8px;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+.liquid-seg-lens {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--blue-1) 0%, var(--blue-2) 100%);
+  box-shadow:
+    0 3px 10px rgba(137, 182, 249, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    transform 0.34s var(--ease-spring-soft),
+    width 0.28s var(--ease-apple),
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    scale 0.2s var(--ease-apple);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-seg.is-dragging .liquid-seg-lens {
+  transition: width 0.12s ease, background 0.14s ease, box-shadow 0.14s ease, scale 0.14s var(--ease-apple);
+  scale: 1.05 1.1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(165, 200, 250, 0.48) 55%,
+    rgba(226, 236, 253, 0.7) 100%
+  );
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.24),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+.liquid-seg-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: inherit;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.liquid-seg-sm .liquid-seg-btn {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+}
+
+.liquid-seg-md .liquid-seg-btn {
+  padding: 8px 16px;
+  font-size: 0.86rem;
+}
+
+.liquid-seg-btn:hover {
+  color: var(--text);
+}
+
+.liquid-seg-btn.active {
+  color: var(--pastel-text);
+  font-weight: 700;
+}
+
+.liquid-seg.is-dragging .liquid-seg-btn.active {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Option A Specular Sheen (Strictly BEHIND content) + 120Hz Smooth Entrances
+   ========================================================================== */
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glass-sheen > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, -240px) var(--my, -240px),
+    var(--sheen-color),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-apple);
+  z-index: 0;
+}
+
+.glass-sheen:hover::before {
+  opacity: 1;
+}
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes popSmoothIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes islandDropIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.page-enter {
+  animation: pageFadeSlide 0.24s var(--ease-apple) both;
+}
+
+.stagger-item {
+  animation: cardStaggerIn 0.28s var(--ease-apple) both;
+  animation-delay: calc(var(--stagger, 0) * 28ms);
+}
+

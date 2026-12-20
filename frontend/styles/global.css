@@ -1,0 +1,20 @@
+/* Global stylesheet entry point. Keep imports in cascade order. */
+@import './tokens.css';
+@import './app-shell.css';
+@import './glass-controls.css';
+@import './dashboard-patients.css';
+@import './feedback-auth.css';
+@import './forms-buttons.css';
+@import './tables-search.css';
+@import './charts-content.css';
+@import './clinical-workflow.css';
+@import './responsive-accessibility.css';
+@import './compatibility-overrides.css';
+@import './mobile-layout.css';
+@import './apple-finish.css';
+@import './figma-apple-align.css';
+@import "../design-system/desktop-workspace.css";
+@import "../design-system/shell.css";
+@import "../design-system/typography.css";
+@import "../design-system/refinement.css";
+@import "../design-system/appearance.css";

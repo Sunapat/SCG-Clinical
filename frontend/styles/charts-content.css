@@ -1,0 +1,107 @@
+/* Thai-friendly typography, info grids and trend charts */
+/* Upgraded Thai-friendly secondary sizes */
+.muted-sm { color: var(--text-muted); font-size: 0.88rem; margin: 0; line-height: 1.55; }
+.muted-xs { color: var(--text-muted); font-size: 0.81rem; line-height: 1.5; }
+
+.pill-soft {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--link);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.code-pill {
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-strong);
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.tag {
+  background: var(--primary-soft);
+  color: var(--link);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.role-tag {
+  background: var(--surface-recessed);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.delta-good { background: var(--good-bg); color: var(--good); }
+.delta-bad { background: var(--danger-bg); color: var(--danger); }
+
+.status-badge {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-ok { background: var(--good-bg); color: var(--good); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.alert-ok { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-border); }
+.alert-info { background: var(--primary-soft); color: var(--link); border: 1px solid rgba(137, 182, 249, 0.45); }
+
+.empty-box {
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface-recessed);
+  border-radius: 16px;
+  border: 1px dashed var(--border-strong);
+  font-size: 0.9rem;
+}
+
+/* Info Grid & Trend Chart */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px 20px;
+}
+
+.trend-svg {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+
+.legend-row { display: flex; gap: 14px; font-size: 0.83rem; color: var(--text-muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+

@@ -1,0 +1,233 @@
+/* QA refinements and Figma-specific overrides */
+/* ==========================================================================
+   v6 Polish: Testers #1–#10 (Dark Banner, Fullscreen 3D, Delta Strip, Focus Rings)
+   ========================================================================== */
+
+/* Tester #2: Back Link Button Styling */
+.back-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Tester #3: Dropzone Color-Coded Photo Progress Pill & Clear Row */
+.dropzone-pill-row {
+  margin-top: 4px;
+}
+
+.photo-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.photo-progress-pill.is-empty {
+  background: var(--surface-strong);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.photo-progress-pill.is-missing {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+
+.photo-progress-pill.is-ready {
+  background: var(--good-bg);
+  color: var(--good);
+  border-color: var(--good-border);
+}
+
+.thumb-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tester #4: 3D Viewer Fullscreen Support (Native + iPad Safari CSS Fallback) */
+.viewer-wrapper:fullscreen,
+.viewer-wrapper.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-wrapper:fullscreen .viewer-stage,
+.viewer-wrapper.is-fullscreen .viewer-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-wrapper:fullscreen .viewer-canvas-box,
+.viewer-wrapper.is-fullscreen .viewer-canvas-box {
+  flex: 1;
+  height: 100% !important;
+}
+
+/* Tester #5: Admin Unified Top Search Indicator */
+.admin-search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  border: 1px solid rgba(137, 182, 249, 0.45);
+  font-size: 0.83rem;
+}
+
+/* Tester #7: Deep Pastel Navy-Blue Patient Banner in Dark Mode (Calm for night rooms) */
+[data-theme='dark'] .patient-banner {
+  background: linear-gradient(135deg, #1d3557 0%, #264573 44%, #2f548c 78%, #3965a5 100%);
+  border-bottom: 1px solid rgba(226, 236, 253, 0.12);
+}
+
+[data-theme='dark'] .banner-hn {
+  background: rgba(11, 17, 30, 0.72);
+  color: #e2ecfd;
+  border: 1px solid rgba(226, 236, 253, 0.16);
+}
+
+[data-theme='dark'] .banner-pill-good {
+  background: rgba(20, 83, 45, 0.78);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.28);
+}
+
+[data-theme='dark'] .banner-pill-bad {
+  background: rgba(127, 29, 29, 0.84);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.34);
+}
+
+[data-theme='dark'] .banner-pill-neutral {
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  border: 1px solid rgba(226, 236, 253, 0.16);
+}
+
+/* Tester #8: Global Apple Blue Keyboard Accessibility Focus Ring */
+.btn:focus-visible,
+.file-btn:focus-visible,
+.side-link:focus-visible,
+.icon-pill:focus-visible,
+.profile-logout-btn:focus-visible,
+.sidebar-profile:focus-visible,
+.patient-card-hitarea:focus-visible,
+.dropzone-glass:focus-visible,
+.ios-switch:focus-visible,
+.viewer-btn:focus-visible,
+.link-btn:focus-visible,
+.back-link:focus-visible,
+.search-clear-btn:focus-visible,
+.toast-close:focus-visible,
+.clinical-check:focus-visible,
+.ios-slider:focus-visible {
+  outline: 2.5px solid var(--cta);
+  outline-offset: 2px;
+}
+
+.ios-radio-row:has(input:focus-visible) .ios-radio-dot {
+  outline: 2.5px solid var(--cta);
+  outline-offset: 2px;
+}
+
+/* Tester #10: 3-Column Clinical Delta Strip above TrendChart */
+.clinical-delta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.delta-stat-box {
+  background: var(--surface-recessed);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.delta-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.delta-unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 780px) {
+  .clinical-delta-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Top-header layout (Figma): logo left; welcome / user info / log out right ---- */
+.app-frame.app-frame--top { display: flex; flex-direction: column; grid-template-columns: none; }
+.topbar { flex-shrink: 0; display: flex; align-items: center; gap: 18px; padding: 12px 26px; border-bottom: 1px solid var(--border); background: var(--chrome-surface); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); z-index: 15; }
+.topbar .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.topbar-nav { display: flex; gap: 4px; margin-right: auto; }
+.top-link { padding: 8px 16px; border-radius: var(--radius-pill); color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple); }
+.top-link:hover { background: var(--surface-recessed); }
+.top-link.active { background: var(--surface-strong); color: var(--text); font-weight: 600; box-shadow: var(--shadow-pill); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.welcome { color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
+.page-search { margin: 0 0 18px; }
+.topbar { gap: 10px; padding: 12px 20px; }
+.topbar, .topbar * { white-space: nowrap; }
+.topbar .brand { flex-shrink: 0; }
+.top-link { padding: 8px 12px; }
+.topbar .mode-pill { padding: 4px 10px; font-size: 12px; }
+.welcome { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Public auth header (/login, /register): same top-bar language as the app header */
+.auth-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+.auth-topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.auth-page { padding-top: 88px; }
+
+/* Figma list pages: plain title row above one table */
+.fig-page { max-width: 1100px; margin: 0 auto; padding: 8px 4px 40px; }
+.fig-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 18px; flex-wrap: wrap; }
+.fig-head h1 { font-size: 1.7rem; letter-spacing: -0.01em; }
+.admin-pill { background: #12a150; color: #fff; border: 0; }
+
+/* Search surface and table styling are centralized in apple-finish.css. */

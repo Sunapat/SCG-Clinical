@@ -1,0 +1,166 @@
+/* Search controls, tables and measurement rows */
+/* ==========================================================================
+   Tables, Clinical Readability, Badges & Typography
+   ========================================================================== */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-recessed);
+  color: var(--text-muted);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--cta);
+  background: var(--surface-strong);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.search-box input,
+.search-box input:focus {
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  width: 100%;
+  padding: 9px 2px;
+  color: var(--text);
+  outline: none;
+  box-shadow: none !important;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  background: var(--surface-recessed);
+  white-space: nowrap;
+}
+
+.clinical-table th,
+.clinical-table td {
+  padding: 14px 16px;
+}
+
+.clinical-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.clinical-table tbody tr:hover {
+  background: rgba(137, 182, 249, 0.08);
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.cell-nowrap {
+  white-space: nowrap;
+}
+
+.cell-center {
+  text-align: center;
+}
+
+.cell-symptom {
+  min-width: 190px;
+  line-height: 1.52;
+}
+
+.muted-cell {
+  color: var(--text-muted);
+}
+
+.clinical-check {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cta);
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+/* Stacked Left / Right Measurement Rows (Never breaks mid-unit) */
+.side-val-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.side-val-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.side-tag-l {
+  background: var(--primary-soft);
+  color: var(--link);
+}
+
+.side-tag-r {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.table-primary-link {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.table-primary-link:hover {
+  color: var(--link);
+}
+
+.row-selected {
+  background: var(--primary-soft);
+}
+
+.row-selected-soft {
+  background: rgba(226, 236, 253, 0.34);
+}
+
+[data-theme='dark'] .row-selected-soft {
+  background: rgba(137, 182, 249, 0.08);
+}
+
+.text-right { text-align: right; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.row-center { display: flex; align-items: center; gap: 8px; }
+.row-end { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.row-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+
