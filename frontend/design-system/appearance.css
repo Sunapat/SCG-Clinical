@@ -1,0 +1,130 @@
+/* Appearance selector and theme-specific compatibility rules. */
+.v16-theme-controls {
+  --theme-pad: 4px;
+  --theme-cell: 44px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, var(--theme-cell));
+  grid-template-rows: var(--theme-cell);
+  padding: var(--theme-pad);
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-recessed);
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.08);
+}
+/* Equal-size cells keep the Settings indicator aligned without DOM measurement. */
+.v16-theme-controls::before {
+  box-sizing: border-box;
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: var(--theme-pad) auto auto var(--theme-pad);
+  width: var(--theme-cell);
+  height: var(--theme-cell);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  transition: transform .22s var(--ease-spring-soft), background .18s ease, box-shadow .18s ease;
+  pointer-events: none;
+  transform: translate3d(0,0,0);
+}
+.v16-theme-controls[data-selected='dark']::before { transform: translate3d(100%,0,0); }
+.v16-theme-controls button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--theme-cell);
+  height: var(--theme-cell);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color .18s ease, transform .18s var(--ease-apple);
+}
+.v16-theme-controls button[aria-pressed='true'] { color: var(--link); }
+.v16-theme-controls button:hover:not([aria-pressed='true']) { color: var(--text); }
+.v16-theme-controls button:active { transform: scale(.93); }
+.v16-theme-controls button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.v16-settings-card .v16-theme-controls { margin: 16px 0 0; }
+/* Keep the approved brand mark and the 3D viewer's neutral dark lighting in both modes. */
+
+/* Explicit dark pairs for presentation rules which used fixed light colors. */
+[data-theme='dark'] .v16-nav-item.is-current { color: var(--link); }
+[data-theme='dark'] .v16-nav-item.is-current svg { color: var(--link); }
+[data-theme='dark'] .v16-shell .main-workspace .clinical-table th {
+  background: var(--surface-muted); color: var(--text-secondary); border-color: var(--border);
+}
+[data-theme='dark'] .main-workspace .reports-figma-section .clinical-table tr.row-selected td,
+[data-theme='dark'] .main-workspace .reports-figma-section .clinical-table tr.row-selected-soft td,
+[data-theme='dark'] .main-workspace .clinical-table tr.row-selected td,
+[data-theme='dark'] .main-workspace .clinical-table tr.row-selected-soft td {
+  background: var(--primary-soft); color: var(--text);
+}
+[data-theme='dark'] .main-workspace .exam-patient-id strong,
+[data-theme='dark'] .main-workspace .patient-context .exam-patient-id strong,
+[data-theme='dark'] .main-workspace .exam-side-option.is-selected {
+  background: var(--primary-soft); color: var(--text); border-color: var(--border-strong);
+}
+[data-theme='dark'] .main-workspace .patient-history-symptom .tag,
+[data-theme='dark'] .main-workspace .result-page-card .result-tech-card,
+[data-theme='dark'] .main-workspace .exam-cutting-details,
+[data-theme='dark'] .main-workspace .exam-workflow-options,
+[data-theme='dark'] .forgot-sent-confirm,
+[data-theme='dark'] .main-workspace .exam-upload-zone__icon,
+[data-theme='dark'] .main-workspace .exam-upload-placeholders,
+[data-theme='dark'] .main-workspace .exam-upload-placeholders > span:not(.exam-upload-placeholders__selected) {
+  background: var(--surface-muted); color: var(--text-secondary); border-color: var(--border);
+}
+[data-theme='dark'] .main-workspace .exam-upload-zone.is-dragover { background: var(--primary-soft); border-color: var(--link); }
+[data-theme='dark'] .main-workspace .exam-form-section { border-bottom-color: var(--border); }
+[data-theme='dark'] .auth-page { background: var(--workspace-bg); color: var(--text); }
+[data-theme='dark'] .auth-card,
+[data-theme='dark'] .main-workspace .patient-form-page > form.form-stack.card,
+[data-theme='dark'] .main-workspace .member-new-page > form.form-stack.card,
+[data-theme='dark'] .main-workspace .profile-page > form.form-stack.card,
+[data-theme='dark'] .main-workspace .result-page-card,
+[data-theme='dark'] .main-workspace .exam-stage-card,
+[data-theme='dark'] .main-workspace .exam-register-page--result .exam-stage-card,
+[data-theme='dark'] .main-workspace .exam-stage-card > .result-layout,
+[data-theme='dark'] .main-workspace .exam-register-page--result .exam-stage-card > .result-layout,
+[data-theme='dark'] .main-workspace .result-page-card .result-layout {
+  background: var(--surface-strong); color: var(--text); border-color: var(--border);
+}
+[data-theme='dark'] .main-workspace .exam-stage-card .result-measurements-col .metric-card { background: var(--surface-muted); border-color: var(--border); }
+[data-theme='dark'] .main-workspace .patient-form-page .field input:not([type='radio']),
+[data-theme='dark'] .main-workspace .patient-form-page .field textarea,
+[data-theme='dark'] .main-workspace .exam-notes-field textarea { background: var(--surface-recessed); color: var(--text); border-color: var(--border-strong); }
+[data-theme='dark'] .main-workspace .patient-form-page .field input:disabled:not([type='radio']),
+[data-theme='dark'] .main-workspace .patient-form-page .field textarea:disabled { background: var(--surface-muted); }
+[data-theme='dark'] .toast-island-stack .toast-island {
+  background: rgba(25,35,50,.97); color: var(--text); border-color: var(--border-strong); box-shadow: 0 8px 28px rgba(0,0,0,.42);
+}
+[data-theme='dark'] .toast-island.toast-ok .toast-icon { color: var(--good); }
+[data-theme='dark'] .toast-island.toast-err .toast-icon { color: var(--danger); }
+[data-theme='dark'] .toast-island.toast-warn .toast-icon { color: var(--warn); }
+[data-theme='dark'] .toast-island.toast-info .toast-icon { color: var(--link); }
+[data-theme='dark'] .toast-island .toast-close,
+[data-theme='dark'] .toast-island .toast-action { background: var(--surface-muted); color: var(--text); }
+[data-theme='dark'] .toast-island .toast-close:hover,
+[data-theme='dark'] .toast-island .toast-action:hover { background: var(--primary-soft); }
+/* Leg/cutting-plane segments remain readable with a dark glass lens. */
+[data-theme='dark'] .liquid-seg-lens {
+  background: linear-gradient(145deg,#41678F,#305679 72%,#25425F);
+  border: 1px solid #91B6E1;
+  box-shadow: inset 0 1px 3px rgba(195,220,255,.35), 0 3px 10px rgba(0,0,0,.36);
+}
+[data-theme='dark'] .liquid-seg-btn.active { color: #FFFFFF; }
+[data-theme='dark'] .liquid-seg.is-dragging .liquid-seg-lens { background: #365B82; }
+[data-theme='dark'] .liquid-seg.is-dragging .liquid-seg-btn.active { color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) {
+  .v16-theme-controls::before, .v16-theme-controls button { transition: none !important; }
+}

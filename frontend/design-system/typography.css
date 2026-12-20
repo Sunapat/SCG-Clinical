@@ -1,0 +1,46 @@
+/* v16.1: native Apple system type on Apple devices; platform UI font and
+   bundled Thai/Inter fallbacks elsewhere. No Apple font files redistributed. */
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, system-ui, 'Noto Sans Thai', 'Inter', sans-serif;
+  --type-page: 1.75rem;
+  --type-section: 1.25rem;
+  --type-subheading: 1.0625rem;
+  --type-body: 1rem;
+  --type-label: .9375rem;
+  --type-caption: .875rem;
+  --type-small: .8125rem;
+}
+html { font-size: 100%; }
+body { font-family: var(--font-ui); font-size: var(--type-body); line-height: 1.55; font-weight: 400; }
+button, input, select, textarea, code, kbd, samp, pre, svg text { font-family: var(--font-ui); }
+code, .code-pill, .num-tabular { font-variant-numeric: tabular-nums; }
+body h1, .fig-head h1, .page-header h1, .exam-page-heading__copy h1,
+.exam-register-page--result .exam-result-heading h1, .v16-dashboard-heading h1, .auth-title {
+  font-size: var(--type-page); font-weight: 600; line-height: 1.3; letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+body h2, .v16-dashboard-table h2, .v16-settings-card h2 { font-size: var(--type-section); line-height: 1.4; font-weight: 600; }
+body h3, .exam-leg-upload__heading h3 { font-size: var(--type-subheading); line-height: 1.45; font-weight: 600; }
+.main-workspace .field, .auth-card .field, .exam-notes-field { font-size: var(--type-label); font-weight: 500; line-height: 1.5; }
+.field input:not([type='checkbox']):not([type='radio']), .field select, .field textarea, .exam-notes-field textarea { font-size: var(--type-body); font-weight: 400; line-height: 1.5; }
+.btn, .file-btn, .btn.workspace-back, .v16-nav-item { font-size: var(--type-label); line-height: 1.4; font-weight: 600; }
+.main-workspace .clinical-table th, .main-workspace .clinical-table td { font-size: var(--type-label); line-height: 1.5; }
+.main-workspace .clinical-table th { font-weight: 600; }
+.main-workspace .clinical-table .btn { font-size: var(--type-caption); }
+.muted-sm, .muted-xs, .main-workspace .exam-page-heading__copy p,
+.main-workspace .exam-section-heading p, .main-workspace .exam-leg-upload__heading p,
+.exam-upload-zone__copy span, .exam-extra-photos p { font-size: var(--type-caption); line-height: 1.55; font-weight: 400; }
+.v16-nav-heading, .v16-brand small, .v16-dashboard-metric p, .v16-role { font-size: var(--type-small); line-height: 1.5; }
+.v16-dashboard-metric h2 { font-size: var(--type-caption); font-weight: 500; line-height: 1.4; }
+.v16-metric-surface strong, .main-workspace .result-measurements-col .metric-big { font-weight: 600; font-variant-numeric: tabular-nums; }
+.exam-count-chip, .exam-pipeline-chip, .main-workspace .viewer-btn { font-size: var(--type-small); line-height: 1.4; }
+/* Thai glyphs need additional vertical room, without reducing type size. */
+html[lang='th'] body { line-height: 1.65; }
+html[lang='th'] h1, html[lang='th'] h2, html[lang='th'] h3 { line-height: 1.5; letter-spacing: 0; }
+html[lang='th'] .field, html[lang='th'] .btn, html[lang='th'] .clinical-table td, html[lang='th'] .clinical-table th { line-height: 1.6; }
+
+/* Keep longer bilingual labels and modal messages readable at normal zoom. */
+.v16-settings-card p, .settings-current-appearance, .glass-modal-msg { line-height: 1.6; overflow-wrap: anywhere; }
+.v16-settings-card .settings-current-appearance { margin: 8px 0 0; font-size: var(--type-caption); color: var(--text-secondary); }
+.glass-modal-actions .btn { min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+html[lang='th'] .glass-modal-msg, html[lang='th'] .v16-settings-card p { line-height: 1.7; }

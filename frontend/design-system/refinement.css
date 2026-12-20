@@ -1,0 +1,168 @@
+/* v16.1: patient forms and upload containment, no clinical logic changes. */
+@media (min-width: 1000px) {
+  .main-workspace .patient-form-page { width: 100%; max-width: 1160px; }
+  .main-workspace .patient-form-page > .fig-head { margin: 0 0 12px; padding: 0; min-height: 0; }
+  .main-workspace .patient-form-page > .fig-head h1 { font-size: var(--type-page); }
+  .main-workspace .patient-form-page > .patient-context {
+    margin: 0 0 20px; padding: 0; width: 100%; max-width: none;
+    display: flex; flex-wrap: wrap; align-items: center; border: 0; background: transparent;
+  }
+  .main-workspace .patient-context .exam-patient-id { display: flex; flex-wrap: wrap; min-width: 0; gap: 10px 14px; width: 100%; }
+  .main-workspace .patient-context .exam-patient-id strong { min-width: 96px; width: auto; max-width: 100%; padding: 8px 16px; background: var(--primary-soft); color: var(--text); border-color: var(--border); font-size: var(--type-body); overflow-wrap: anywhere; }
+  .main-workspace .patient-context .patient-context-name { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; font-size: var(--type-body); color: var(--text); font-weight: 600; }
+  .main-workspace .patient-form-page > form.form-stack.card { background: var(--surface-strong); border: 1px solid var(--border); box-shadow: var(--shadow-card); margin: 0; padding: 24px; width: 100%; max-width: none; min-height: 0; gap: 24px; }
+  .main-workspace .patient-form-page .form-grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; gap: 20px; }
+  .main-workspace .patient-form-page .field { min-width: 0; }
+  .main-workspace .patient-form-page .field > span { overflow-wrap: anywhere; }
+  .main-workspace .patient-form-page .field input:not([type='radio']), .main-workspace .patient-form-page .field textarea { background: var(--surface-strong); min-width: 0; }
+  .main-workspace .patient-form-page .field input:disabled:not([type='radio']), .main-workspace .patient-form-page .field textarea:disabled { background: var(--surface-muted); opacity: 1; color: var(--text); -webkit-text-fill-color: var(--text); }
+  .patient-birth-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr); gap: 6px; min-width: 0; }
+  .main-workspace .patient-birth-fields input { width: 100%; padding-inline: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+  .patient-gender-options { display: flex; flex-wrap: wrap; gap: 8px 20px; min-height: 44px; align-items: center; }
+  .patient-gender-options input { accent-color: var(--cta); }
+  .main-workspace .patient-form-page > form > label.field textarea { min-height: 120px; resize: vertical; line-height: 1.65; }
+  .main-workspace .patient-form-page .patient-doctor-view-stack { margin: 0; max-width: 100%; }
+  .main-workspace .exam-additional-section.exam-form-section { padding: 20px; min-width: 0; }
+  .main-workspace .exam-extra-photos {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px;
+    align-items: center; width: 100%; max-width: none; min-width: 0; height: auto;
+    margin: 16px 0 0; padding: 16px; border: 1px solid var(--border);
+    background: var(--surface-strong); border-radius: 12px;
+  }
+  .main-workspace .exam-extra-photos > div { min-width: 0; width: auto; max-width: 100%; }
+  .main-workspace .exam-extra-photos strong { display: block; font-size: var(--type-label); line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+  .main-workspace .exam-extra-photos p { margin: 4px 0 0; overflow-wrap: anywhere; white-space: normal; }
+  .main-workspace .exam-extra-photos__picker { position: relative; max-width: 100%; min-width: 0; width: auto; height: auto; padding: 10px 14px; font-size: var(--type-label); line-height: 1.45; white-space: normal; }
+  .exam-extra-photos__picker svg { flex: none; }
+  .exam-extra-photos__picker:focus-within { outline: 3px solid #347CC9; outline-offset: 3px; }
+  .main-workspace .exam-extra-photos__count { grid-column: 1 / -1; width: auto; font-size: var(--type-caption); overflow-wrap: anywhere; }
+  .main-workspace .exam-upload-stack { grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); }
+  .main-workspace .exam-leg-upload__header { flex-wrap: wrap; align-items: flex-start; }
+  .main-workspace .exam-leg-upload__heading { flex: 1 1 200px; min-width: 0; }
+  .main-workspace .exam-leg-upload__heading p { overflow-wrap: anywhere; }
+  .main-workspace .exam-leg-upload__meta { flex-wrap: wrap; max-width: 100%; }
+  .main-workspace .exam-upload-zone { grid-template-columns: minmax(0, 1fr) auto; min-width: 0; height: auto; }
+  .main-workspace .exam-upload-zone__copy { min-width: 0; overflow-wrap: anywhere; white-space: normal; text-align: center; }
+  .main-workspace .exam-upload-zone__copy strong { font-size: var(--type-label); line-height: 1.5; }
+  .main-workspace .exam-upload-placeholders { min-width: 0; flex-wrap: wrap; height: auto; }
+  .main-workspace .exam-upload-zone .btn { white-space: normal; max-width: 100%; }
+  .main-workspace .field textarea { max-width: 100%; }
+  .main-workspace .row-end, .main-workspace .row-wrap { flex-wrap: wrap; }
+  .main-workspace .card, .main-workspace .field, .main-workspace .table-wrap { min-width: 0; }
+}
+@media (min-width: 1000px) and (max-width: 1250px) {
+  .main-workspace .exam-upload-zone { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'preview' 'action'; }
+  .main-workspace .exam-extra-photos { grid-template-columns: minmax(0, 1fr); }
+  .main-workspace .exam-extra-photos__picker { justify-self: start; }
+}
+/* Supporting images are separate from reconstruction inputs. */
+.main-workspace .exam-extra-photos > .supporting-photos { grid-column:1 / -1; width:100%; min-width:0; }
+.supporting-photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:12px; list-style:none; padding:0; margin:12px 0 0; }
+.supporting-photo-grid li { min-width:0; display:grid; gap:8px; padding:10px; background:var(--surface-muted); border:1px solid var(--border); border-radius:12px; }
+.supporting-photo-grid img,.supporting-photo-fallback { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:108px; object-fit:contain; border-radius:8px; background:var(--surface-strong); color:var(--text-muted); font-size:13px; text-align:center; }
+.supporting-photo-name { overflow-wrap:anywhere; color:var(--text); font-size:14px; }
+
+/* Functional completion: report format and clinician-entered record text. */
+.report-format-field { display:grid; gap:8px; margin-top:20px; min-width:0; }
+.report-format-field select { width:100%; max-width:380px; min-height:44px; }
+.report-download-actions { flex-wrap:wrap; gap:10px; }
+.report-download-actions .btn { white-space:normal; }
+.clinical-text-record p { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+/* Clinical Workspace: consistent form and table materials. These selectors
+   match the legacy feature wrappers, so the clinical DOM and events stay intact. */
+@media (min-width: 1000px) {
+  .main-workspace .card, .main-workspace .table-wrap, .auth-card { border-radius: var(--radius-card); box-shadow: none; }
+  .main-workspace .field input:not([type='radio']):not([type='checkbox']),
+  .main-workspace .field textarea, .main-workspace .field select,
+  .main-workspace .exam-notes-field textarea,
+  .auth-card .field input:not([type='radio']):not([type='checkbox']), .auth-card .field select {
+    border-radius: var(--radius-md); background-color: var(--surface-strong); color: var(--text);
+  }
+  .main-workspace .field input:disabled:not([type='radio']):not([type='checkbox']), .main-workspace .field textarea:disabled,
+  .main-workspace .field select:disabled { background-color: var(--surface-muted); }
+  .main-workspace .top-search-row .top-search.page-search,
+  .main-workspace .top-search-row .top-search.page-search:hover {
+    border-radius: var(--radius-md); background: var(--surface-strong) !important; color: var(--text); border-color: var(--border-strong);
+  }
+  .main-workspace .top-search.page-search input {color:var(--text);}
+  .main-workspace .top-search.page-search svg {color:var(--text-muted);}
+  .v16-shell .main-workspace .clinical-table th {background:var(--surface-muted);color:var(--text-muted);font-weight:600;}
+  .v16-shell .main-workspace .clinical-table tbody tr:nth-child(even) td {background:var(--surface-strong);}
+  .v16-shell .main-workspace .clinical-table tbody tr:hover td {background:var(--primary-soft);}
+  .v16-shell .main-workspace .clinical-table tr.row-selected td,
+  .v16-shell .main-workspace .clinical-table tr.row-selected-soft td {background:var(--primary-soft);color:var(--text);}
+  .main-workspace .exam-upload-zone, .main-workspace .exam-leg-upload,
+  .main-workspace .exam-additional-section, .main-workspace .exam-extra-photos {border-radius:var(--radius-md);}
+  .main-workspace .exam-upload-zone {background:var(--surface-muted);}
+  .main-workspace .exam-side-option {border-radius:var(--radius-md);}
+  .main-workspace .exam-side-option.is-selected {background:var(--primary-soft);color:var(--text);border-color:var(--link);}
+  .main-workspace .exam-patient-id strong, .main-workspace .patient-context .exam-patient-id strong {background:var(--primary-soft);color:var(--text);border-color:var(--border);}
+  .main-workspace .result-viewer-col .viewer-wrapper {border-radius:var(--radius-md);}
+  .main-workspace .result-measurements-col .metric-card {box-shadow:none;}
+  .main-workspace .result-measurements-col .metric-big {font-size:clamp(28px,2vw,32px);color:var(--text);}
+}
+.btn, .file-btn {border-radius:var(--radius-md);transition:background-color .18s ease,border-color .18s ease,color .18s ease;}
+.btn:focus-visible, .v16-nav-item:focus-visible, .file-btn:focus-visible, a:focus-visible {outline:2px solid var(--link);outline-offset:3px;}
+
+/* Report output remains separate from patient/visit selection; preserve DOM order. */
+.main-workspace .reports-output-panel { min-width:0; width:100%; padding:20px; border:1px solid var(--border); background:var(--surface-strong); }
+.main-workspace .reports-output-panel .report-format-field { margin-top:12px; }
+.main-workspace .reports-output-panel .report-download-actions {display:flex;flex-direction:column;align-items:stretch;}
+.main-workspace .reports-output-panel .report-download-actions .btn {width:100%;}
+@media (min-width: 1450px) {
+  .main-workspace .reports-split.reports-figma-frame { display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px); align-items:start; border:0; padding:0; background:transparent; }
+  .main-workspace .reports-figma-frame > .reports-figma-section { grid-column:1; background:var(--surface-strong);padding:20px;border:1px solid var(--border);border-radius:var(--radius-card); }
+  .main-workspace .reports-output-panel { grid-column:2;grid-row:1 / span 2; }
+}
+
+/* Photo pickers use the primary foreground and background as a pair. */
+.main-workspace .exam-upload-zone .btn.btn-primary,
+.main-workspace .exam-extra-photos__picker {
+  background: var(--cta);
+  color: var(--cta-text);
+  border-color: var(--cta);
+  box-shadow: none;
+}
+.main-workspace .exam-upload-zone .btn.btn-primary:is(:hover, :active):not(:disabled),
+.main-workspace .exam-extra-photos__picker:is(:hover, :active):not(:has(input:disabled)) {
+  background: var(--cta-hover);
+  color: var(--cta-text);
+  border-color: var(--cta-hover);
+}
+.main-workspace .exam-extra-photos__picker:has(input:disabled),
+.main-workspace .file-btn:has(input:disabled) {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  border-color: var(--border-strong);
+  cursor: not-allowed;
+  transform: none;
+}
+.main-workspace .file-btn:focus-within { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* M3.2: the adjustment tools sit next to the model; workflow state is unchanged. */
+.main-workspace .exam-stage-card > .exam-result-layout {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:20px;align-items:start;
+}
+.main-workspace .exam-stage-card > .exam-result-layout > .result-viewer-col {grid-column:1;grid-row:1;min-width:0;}
+.exam-measurement-tools {display:grid;gap:16px;min-width:0;align-content:start;}
+.exam-measurement-tools .exam-cutting-details {margin:0;padding:12px;border-radius:var(--radius-md);min-width:0;overflow-wrap:anywhere;}
+.exam-measurement-tools .cut-panel {padding:0;border:0;background:transparent;border-radius:0;min-width:0;}
+.exam-measurement-tools .plane-card {min-width:0;border-radius:var(--radius-md);}
+.exam-measurement-tools .plane-card-top .pill-soft {white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+.exam-measurement-tools .slider-row input {width:100%;min-width:0;max-width:100%;}
+.exam-measurement-tools .estimate-bar .btn {width:100%;white-space:normal;}
+.exam-measurement-tools .estimate-value {overflow-wrap:anywhere;}
+.main-workspace .exam-stage-card > .exam-result-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px;align-items:start;}
+.exam-result-actions > .alert,.exam-result-actions > details {grid-column:1/-1;}
+@media(min-width:1000px) {
+  .v16-shell .main-workspace .exam-register-page--result .exam-stage-card > .exam-result-layout {grid-template-columns:minmax(0,65fr) minmax(0,35fr);grid-template-rows:auto;}
+  .main-workspace .exam-stage-card > .exam-result-layout > .result-viewer-col {grid-row:1;position:sticky;top:0;align-self:start;}
+  .main-workspace .exam-stage-card > .exam-result-layout > .exam-measurement-tools {grid-column:2;grid-row:1;}
+  .main-workspace .exam-measurement-tools .metric-card {padding:12px;min-width:0;}
+}
+@media(min-width:1000px) and (max-width:1199px) {
+  .v16-shell:not(.v16-shell--collapsed) .main-workspace .exam-register-page--result .exam-stage-card > .exam-result-layout {grid-template-columns:minmax(0,1fr);}
+  .v16-shell:not(.v16-shell--collapsed) .main-workspace .exam-stage-card > .exam-result-layout > .result-viewer-col {position:static;}
+  .v16-shell:not(.v16-shell--collapsed) .main-workspace .exam-stage-card > .exam-result-layout > .exam-measurement-tools {grid-column:1;grid-row:2;}
+}
